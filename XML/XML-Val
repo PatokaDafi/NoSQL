@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="SessionKindType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Wedding"/>
+            <xs:enumeration value="Portrait"/>
+            <xs:enumeration value="Event"/>
+            <xs:enumeration value="Couple"/>
+            <xs:enumeration value="Fashion"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="ClientType">
+        <xs:sequence>
+            <xs:element name="firstName" type="xs:string"/>
+            <xs:element name="lastName" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="LocationType">
+        <xs:sequence>
+            <xs:element name="city" type="xs:string"/>
+            <xs:element name="country" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ServicesType">
+        <xs:sequence>
+            <xs:element name="service" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TagsType">
+        <xs:sequence>
+            <xs:element name="tag" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="SessionType">
+        <xs:sequence>
+            <xs:element name="client" type="ClientType"/>
+            <xs:element name="location" type="LocationType"/>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="type" type="SessionKindType"/>
+            <xs:element name="price" type="xs:decimal"/>
+            <xs:element name="services" type="ServicesType"/>
+            <xs:element name="tags" type="TagsType"/>
+            <xs:element name="deliveredPhotos" type="xs:int"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:element name="photographySessions">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="session" type="SessionType" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

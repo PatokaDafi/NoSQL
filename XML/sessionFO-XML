@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet
+    version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:fo="http://www.w3.org/1999/XSL/Format">
+
+    <xsl:output method="xml" indent="yes" encoding="UTF-8"/>
+
+    <xsl:template match="/">
+        <fo:root>
+
+            <fo:layout-master-set>
+                <fo:simple-page-master master-name="A4"
+                    page-width="21cm" page-height="29.7cm"
+                    margin-top="2cm" margin-bottom="2cm"
+                    margin-left="2cm" margin-right="2cm">
+                    <fo:region-body/>
+                </fo:simple-page-master>
+            </fo:layout-master-set>
+
+            <fo:page-sequence master-reference="A4">
+                <fo:flow flow-name="xsl-region-body">
+
+                    <fo:block font-size="20pt" font-weight="bold" space-after="10pt">
+                        Photography Sessions Report
+                    </fo:block>
+
+                    <fo:table width="100%" table-layout="fixed">
+                        <fo:table-header>
+                            <fo:table-row>
+                                <fo:table-cell><fo:block>ID</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Client</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Location</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Date</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Type</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Price</fo:block></fo:table-cell>
+                                <fo:table-cell><fo:block>Delivered</fo:block></fo:table-cell>
+                            </fo:table-row>
+                        </fo:table-header>
+
+                        <fo:table-body>
+                            <xsl:for-each select="photographySessions/session">
+                                <fo:table-row>
+                                    <fo:table-cell>
+                                        <fo:block><xsl:value-of select="@id"/></fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block>
+                                            <xsl:value-of select="client/firstName"/>
+                                            <xsl:text> </xsl:text>
+                                            <xsl:value-of select="client/lastName"/>
+                                        </fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block>
+                                            <xsl:value-of select="location/city"/>
+                                            <xsl:text>, </xsl:text>
+                                            <xsl:value-of select="location/country"/>
+                                        </fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block><xsl:value-of select="date"/></fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block><xsl:value-of select="type"/></fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block><xsl:value-of select="price"/></fo:block>
+                                    </fo:table-cell>
+                                    <fo:table-cell>
+                                        <fo:block><xsl:value-of select="deliveredPhotos"/></fo:block>
+                                    </fo:table-cell>
+                                </fo:table-row>
+                            </xsl:for-each>
+                        </fo:table-body>
+                    </fo:table>
+
+                </fo:flow>
+            </fo:page-sequence>
+
+        </fo:root>
+    </xsl:template>
+
+</xsl:stylesheet>

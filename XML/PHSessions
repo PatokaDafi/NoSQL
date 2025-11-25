@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<photographySessions
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="photographySessions.xsd">
+
+    <session id="s1">
+        <client>
+            <firstName>Ivan</firstName>
+            <lastName>Petrov</lastName>
+            <email>ivan.petrov@example.com</email>
+        </client>
+        <location>
+            <city>Sofia</city>
+            <country>Bulgaria</country>
+        </location>
+        <date>2025-03-10</date>
+        <type>Wedding</type>
+        <price>1500.00</price>
+        <services>
+            <service>photo</service>
+            <service>video</service>
+            <service>drone</service>
+        </services>
+        <tags>
+            <tag>wedding</tag>
+            <tag>premium</tag>
+            <tag>outdoor</tag>
+        </tags>
+        <deliveredPhotos>350</deliveredPhotos>
+    </session>
+
+    <session id="s2">
+        <client>
+            <firstName>Maria</firstName>
+            <lastName>Dimitrova</lastName>
+            <email>maria.d@example.com</email>
+        </client>
+        <location>
+            <city>Plovdiv</city>
+            <country>Bulgaria</country>
+        </location>
+        <date>2025-02-18</date>
+        <type>Portrait</type>
+        <price>250.00</price>
+        <services>
+            <service>photo</service>
+        </services>
+        <tags>
+            <tag>portrait</tag>
+            <tag>studio</tag>
+        </tags>
+        <deliveredPhotos>40</deliveredPhotos>
+    </session>
+
+    <session id="s3">
+        <client>
+            <firstName>Georgi</firstName>
+            <lastName>Stoyanov</lastName>
+            <email>georgi.s@example.com</email>
+        </client>
+        <location>
+            <city>Varna</city>
+            <country>Bulgaria</country>
+        </location>
+        <date>2025-04-05</date>
+        <type>Event</type>
+        <price>600.00</price>
+        <services>
+            <service>photo</service>
+            <service>video</service>
+        </services>
+        <tags>
+            <tag>event</tag>
+            <tag>corporate</tag>
+            <tag>indoor</tag>
+        </tags>
+        <deliveredPhotos>180</deliveredPhotos>
+    </session>
+
+    <session id="s4">
+        <client>
+            <firstName>Elena</firstName>
+            <lastName>Koleva</lastName>
+            <email>elena.k@example.com</email>
+        </client>
+        <location>
+            <city>Sofia</city>
+            <country>Bulgaria</country>
+        </location>
+        <date>2025-01-28</date>
+        <type>Couple</type>
+        <price>300.00</price>
+        <services>
+            <service>photo</service>
+        </services>
+        <tags>
+            <tag>couple</tag>
+            <tag>outdoor</tag>
+            <tag>sunset</tag>
+        </tags>
+        <deliveredPhotos>55</deliveredPhotos>
+    </session>
+
+    <session id="s5">
+        <client>
+            <firstName>Simona</firstName>
+            <lastName>Ilieva</lastName>
+            <email>simona.i@example.com</email>
+        </client>
+        <location>
+            <city>Sofia</city>
+            <country>Bulgaria</country>
+        </location>
+        <date>2025-07-01</date>
+        <type>Fashion</type>
+        <price>900.00</price>
+        <services>
+            <service>photo</service>
+        </services>
+        <tags>
+            <tag>fashion</tag>
+            <tag>studio</tag>
+            <tag>editorial</tag>
+        </tags>
+        <deliveredPhotos>80</deliveredPhotos>
+    </session>
+
+</photographySessions>
